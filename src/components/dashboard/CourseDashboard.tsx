@@ -20,7 +20,7 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
   return (
     <div className="min-h-screen lg:h-screen w-full bg-slate-100 text-slate-900 flex items-start justify-center pt-0.5 px-3 pb-3 lg:pt-1 lg:px-5 lg:pb-5 overflow-y-auto lg:overflow-hidden">
       {/* Fixed 16:9 Course Dashboard Presentation Frame */}
-      <div className="w-full max-w-[1440px] lg:aspect-[16/9] lg:max-h-[calc(100vh-24px)] rounded-xl border border-slate-200 bg-slate-50 shadow-sm flex flex-col overflow-hidden">
+      <div className="w-full max-w-[1440px] lg:max-w-[min(1440px,calc((100vh-24px)*16/9))] lg:aspect-[16/9] lg:max-h-[calc(100vh-24px)] rounded-xl border border-slate-200 bg-slate-50 shadow-sm flex flex-col overflow-hidden">
         {/* Top White Hero Band: Compact Header + Core Learning Objectives */}
         <header className="w-full bg-white border-b border-slate-200 px-6 py-3.5 lg:px-9 lg:py-4 shrink-0">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
@@ -73,9 +73,9 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
           </div>
         </header>
 
-        {/* Bottom Syllabus Section: Enlarged 4x2 Uniform Chapter Block Cards */}
-        <main className="flex-1 flex flex-col px-6 py-4 lg:px-9 lg:py-5 min-h-0 overflow-y-auto lg:overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-4 flex-1 min-h-0">
+        {/* Bottom Syllabus Section: Compact 4x2 Uniform Chapter Block Cards */}
+        <main className="flex-1 flex flex-col justify-center px-6 py-4 lg:px-9 lg:py-5 min-h-0 overflow-y-auto lg:overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
             {chapters.map((chapter) => {
               const topics = getChapterSlides(chapter.id);
               const firstTopicId = topics[0]?.id ?? 1;
@@ -85,21 +85,21 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
                   key={chapter.id}
                   type="button"
                   onClick={() => onStartCurriculum(firstTopicId)}
-                  className="group text-left rounded-xl border border-slate-200 bg-white p-4 lg:p-4.5 flex flex-col justify-start h-full hover:border-blue-300 hover:shadow-xs transition-all cursor-pointer"
+                  className="group text-left rounded-xl border border-slate-200 bg-white px-4 pt-3.5 pb-2.5 lg:px-5 lg:pt-4 lg:pb-3 flex flex-col justify-start h-full hover:border-blue-300 hover:shadow-xs transition-all cursor-pointer"
                 >
                   <div className="min-h-0">
                     <div className="font-mono text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
                       CHAPTER {chapter.numberLabel}
                     </div>
-                    <h3 className="mt-1 text-[15px] lg:text-[16px] font-bold text-slate-950 leading-snug group-hover:text-blue-700 transition-colors">
+                    <h3 className="mt-1 text-[15.5px] lg:text-[16.5px] font-bold text-slate-950 leading-snug group-hover:text-blue-700 transition-colors">
                       {chapter.title}
                     </h3>
-                    <p className="mt-1.5 text-[13px] lg:text-[13.5px] text-slate-600 leading-relaxed">
+                    <p className="mt-1.5 text-[13px] lg:text-[14px] text-slate-600 leading-relaxed">
                       <RichMathText text={chapter.description} />
                     </p>
                   </div>
 
-                  <div className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-600 shrink-0">
+                  <div className="mt-2 inline-flex items-center gap-1.5 text-[13.5px] lg:text-[14px] font-semibold text-blue-600 shrink-0">
                     <span>Open Chapter</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
