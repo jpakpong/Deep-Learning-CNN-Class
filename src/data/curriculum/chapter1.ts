@@ -27,7 +27,7 @@ export const CHAPTER_1_SLIDES: SlideContent[] = [
     ],
     keyTakeaway: 'Convolutional layers preserve $2\\text{D}$ spatial structure and achieve translation-equivariant feature extraction with $\\mathcal{O}(K^2)$ shared weights per filter.',
     diagramId: 'cnn-vs-ann',
-    diagramCaption: 'Left: Traditional ANN flattens pixels and loses spatial structure. Right: CNN preserves $2\\text{D}$ grid topology with shared local kernels.',
+    diagramCaption: 'Top: Conventional MLP flattens $2\\text{D}$ pixels immediately into dense FC layers. Bottom: Conventional CNN alternates $\\text{Conv}+\\text{ReLU}$ and Pooling blocks before Flatten and $\\text{FC}+\\text{Softmax}$.',
     hideUpperCard: true,
   },
   {

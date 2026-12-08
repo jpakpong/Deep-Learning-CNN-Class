@@ -5,150 +5,383 @@ export const renderDiagramPart1 = (id: DiagramId): React.ReactNode | null => {
   switch (id) {
     case 'cnn-vs-ann':
       return (
-        <svg viewBox="0 0 760 230" className="w-full h-full">
+        <svg viewBox="0 0 940 340" className="w-full h-full">
           <defs>
-            <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+            </marker>
+            <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#d97706" />
+            </marker>
+            <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0d9488" />
+            </marker>
+            <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
               <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#2563eb" />
             </marker>
-            <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#64748b" />
+            <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#059669" />
             </marker>
           </defs>
 
-          {/* Left Horizontal Diagram: Traditional ANN (MLP) */}
-          <rect x="8" y="10" width="364" height="210" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.4" />
-          <text x="20" y="32" className="fill-slate-900 text-[12px] font-bold">
-            Traditional ANN (MLP)
+          {/* ================= TOP TRACK: CONVENTIONAL MLP (TRADITIONAL ANN) ================= */}
+          <rect x="8" y="8" width="924" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.3" />
+          <text x="24" y="27" className="fill-slate-900 text-[12.5px] font-bold">
+            Conventional MLP (Traditional ANN)
           </text>
-          <text x="360" y="32" textAnchor="end" className="fill-slate-500 text-[9.5px] font-medium">
-            Destroys 2D structure
-          </text>
-
-          {/* Stage 1: 2D Input */}
-          <rect x="18" y="96" width="56" height="64" rx="5" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.3" />
-          <text x="46" y="124" textAnchor="middle" className="fill-slate-900 text-[9.5px] font-mono font-semibold">
-            28×28
-          </text>
-          <text x="46" y="140" textAnchor="middle" className="fill-slate-600 text-[8.5px]">
-            2D Image
+          <text x="916" y="27" textAnchor="end" className="fill-slate-500 text-[10.5px] font-medium">
+            Early Flatten → All-to-All Dense Layers (Spatial Structure Destroyed)
           </text>
 
-          {/* Arrow 1 -> 1D Vector (wide 40px gap so Flatten never touches borders or line) */}
-          <line x1="74" y1="128" x2="112" y2="128" stroke="#64748b" strokeWidth="1.5" markerEnd="url(#arrS)" />
-          <text x="94" y="112" textAnchor="middle" className="fill-amber-700 text-[8.5px] font-semibold">
-            Flatten
+          {/* MLP 1. Input Image (2D Grid) */}
+          <rect x="24" y="50" width="66" height="66" rx="5" fill="#ffffff" stroke="#64748b" strokeWidth="1.4" />
+          {[66, 83, 100].map((v, idx) => (
+            <React.Fragment key={`mlp-grid-${idx}`}>
+              <line x1="24" y1={v} x2="90" y2={v} stroke="#e2e8f0" strokeWidth="0.9" />
+              <line x1={40 + idx * 17} y1="50" x2={40 + idx * 17} y2="116" stroke="#e2e8f0" strokeWidth="0.9" />
+            </React.Fragment>
+          ))}
+          <text x="57" y="79" textAnchor="middle" className="fill-slate-900 text-[10px] font-mono font-semibold">
+            28×28×1
           </text>
-
-          {/* Stage 2: 1D Vector */}
-          <rect x="114" y="86" width="50" height="84" rx="5" fill="#fef3c7" stroke="#d97706" strokeWidth="1.3" />
-          <text x="139" y="123" textAnchor="middle" className="fill-amber-950 text-[9.5px] font-mono font-semibold">
-            784×1
+          <text x="57" y="95" textAnchor="middle" className="fill-slate-600 text-[9px]">
+            Input Image
           </text>
-          <text x="139" y="139" textAnchor="middle" className="fill-amber-900 text-[8.5px]">
-            1D Vec
-          </text>
-
-          {/* Dense Mesh -> Stage 3 */}
-          {[94, 116, 140, 162].map((y1, i) =>
-            [94, 116, 140, 162].map((y2, j) => (
-              <line
-                key={`mesh-${i}-${j}`}
-                x1="164"
-                y1={y1}
-                x2="202"
-                y2={y2}
-                stroke="#94a3b8"
-                strokeWidth="0.9"
-                opacity="0.6"
-              />
-            ))
-          )}
-
-          {/* Stage 3: Dense Layer */}
-          <rect x="202" y="92" width="54" height="72" rx="5" fill="#e2e8f0" stroke="#64748b" strokeWidth="1.3" />
-          <text x="229" y="124" textAnchor="middle" className="fill-slate-900 text-[10px] font-semibold">
-            Dense
-          </text>
-          <text x="229" y="139" textAnchor="middle" className="fill-slate-600 text-[8.5px]">
-            All-to-All
-          </text>
-
-          {/* Arrow 2 -> Outcome */}
-          <line x1="256" y1="128" x2="274" y2="128" stroke="#64748b" strokeWidth="1.5" markerEnd="url(#arrS)" />
-
-          {/* Stage 4: Outcome */}
-          <rect x="276" y="98" width="86" height="60" rx="5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.3" />
-          <text x="319" y="123" textAnchor="middle" className="fill-slate-900 text-[9.5px] font-semibold">
-            High Params
-          </text>
-          <text x="319" y="139" textAnchor="middle" className="fill-slate-600 text-[8.5px]">
-            No equivariance
-          </text>
-
-          <text x="190" y="200" textAnchor="middle" className="fill-slate-500 text-[9.5px]">
-            Pixel adjacency lost after flattening
-          </text>
-
-          {/* Right Horizontal Diagram: Convolutional Neural Network */}
-          <rect x="388" y="10" width="364" height="210" rx="8" fill="#eff6ff" stroke="#93c5fd" strokeWidth="1.4" />
-          <text x="400" y="32" className="fill-blue-950 text-[12px] font-bold">
-            Convolutional Neural Network
-          </text>
-          <text x="740" y="32" textAnchor="end" className="fill-blue-700 text-[9.5px] font-medium">
-            Preserves 2D topology
-          </text>
-
-          {/* Stage 1: 2D Tensor */}
-          <rect x="398" y="96" width="60" height="64" rx="5" fill="#ffffff" stroke="#2563eb" strokeWidth="1.4" />
-          <rect x="405" y="102" width="14" height="14" rx="2" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.1" />
-          <text x="428" y="133" textAnchor="middle" className="fill-slate-900 text-[9.5px] font-mono font-semibold">
-            H×W×C
-          </text>
-          <text x="428" y="148" textAnchor="middle" className="fill-blue-700 text-[8.5px]">
+          <text x="57" y="136" textAnchor="middle" className="fill-slate-500 text-[9.5px]">
             2D Grid
           </text>
 
-          {/* Arrow 1 -> Conv (38px gap so KxK sits cleanly above line) */}
-          <line x1="458" y1="128" x2="494" y2="128" stroke="#2563eb" strokeWidth="1.6" markerEnd="url(#arrB)" />
-          <text x="477" y="112" textAnchor="middle" className="fill-teal-700 text-[8.5px] font-semibold">
+          {/* Arrow Input -> Flatten */}
+          <line x1="93" y1="83" x2="124" y2="83" stroke="#64748b" strokeWidth="1.6" markerEnd="url(#arrSlate)" />
+
+          {/* MLP 2. Flatten Block */}
+          <rect x="128" y="45" width="72" height="76" rx="6" fill="#fef3c7" stroke="#d97706" strokeWidth="1.4" />
+          <rect x="136" y="53" width="11" height="60" rx="2" fill="#fde68a" stroke="#b45309" strokeWidth="1.1" />
+          {[65, 77, 89, 101].map((yy) => (
+            <line key={`vec-${yy}`} x1="136" y1={yy} x2="147" y2={yy} stroke="#b45309" strokeWidth="0.9" />
+          ))}
+          <text x="173" y="74" textAnchor="middle" className="fill-amber-950 text-[10px] font-bold">
+            Flatten
+          </text>
+          <text x="173" y="89" textAnchor="middle" className="fill-amber-900 text-[9.5px] font-mono font-semibold">
+            784×1
+          </text>
+          <text x="173" y="104" textAnchor="middle" className="fill-amber-800 text-[8.5px]">
+            1D Vector
+          </text>
+          <text x="164" y="136" textAnchor="middle" className="fill-amber-700 text-[9.5px] font-medium">
+            2D → 1D
+          </text>
+
+          {/* Dense Mesh 1 -> FC1 */}
+          {[55, 69, 83, 97, 111].map((y1, i) =>
+            [55, 69, 83, 97, 111].map((y2, j) => (
+              <line
+                key={`mlp-m1-${i}-${j}`}
+                x1="201"
+                y1={y1}
+                x2="255"
+                y2={y2}
+                stroke="#94a3b8"
+                strokeWidth="0.85"
+                opacity="0.65"
+              />
+            ))
+          )}
+          <text x="228" y="44" textAnchor="middle" className="fill-slate-600 text-[9px] font-medium">
+            Dense W₁
+          </text>
+
+          {/* MLP 3. FC1 + ReLU */}
+          <rect x="256" y="45" width="104" height="76" rx="6" fill="#ffffff" stroke="#64748b" strokeWidth="1.4" />
+          {[57, 70, 83, 96, 109].map((cy) => (
+            <circle key={`fc1-n-${cy}`} cx="272" cy={cy} r="3.6" fill="#e2e8f0" stroke="#475569" strokeWidth="1.1" />
+          ))}
+          <text x="318" y="72" textAnchor="middle" className="fill-slate-900 text-[10.5px] font-bold">
+            FC₁ + ReLU
+          </text>
+          <text x="318" y="88" textAnchor="middle" className="fill-slate-700 text-[9.5px] font-mono">
+            512 units
+          </text>
+          <text x="318" y="104" textAnchor="middle" fill="#475569" fontFamily="Georgia, serif" fontStyle="italic" fontSize="9.5">
+            σ(W₁x + b₁)
+          </text>
+          <text x="308" y="136" textAnchor="middle" className="fill-slate-500 text-[9.5px] font-mono">
+            ~401K params
+          </text>
+
+          {/* Dense Mesh 2 -> FC2 */}
+          {[57, 70, 83, 96, 109].map((y1, i) =>
+            [60, 75, 91, 106].map((y2, j) => (
+              <line
+                key={`mlp-m2-${i}-${j}`}
+                x1="361"
+                y1={y1}
+                x2="415"
+                y2={y2}
+                stroke="#94a3b8"
+                strokeWidth="0.85"
+                opacity="0.65"
+              />
+            ))
+          )}
+          <text x="388" y="44" textAnchor="middle" className="fill-slate-600 text-[9px] font-medium">
+            Dense W₂
+          </text>
+
+          {/* MLP 4. FC2 + ReLU */}
+          <rect x="416" y="45" width="104" height="76" rx="6" fill="#ffffff" stroke="#64748b" strokeWidth="1.4" />
+          {[60, 75, 91, 106].map((cy) => (
+            <circle key={`fc2-n-${cy}`} cx="432" cy={cy} r="3.6" fill="#e2e8f0" stroke="#475569" strokeWidth="1.1" />
+          ))}
+          <text x="478" y="72" textAnchor="middle" className="fill-slate-900 text-[10.5px] font-bold">
+            FC₂ + ReLU
+          </text>
+          <text x="478" y="88" textAnchor="middle" className="fill-slate-700 text-[9.5px] font-mono">
+            256 units
+          </text>
+          <text x="478" y="104" textAnchor="middle" fill="#475569" fontFamily="Georgia, serif" fontStyle="italic" fontSize="9.5">
+            σ(W₂h₁ + b₂)
+          </text>
+          <text x="468" y="136" textAnchor="middle" className="fill-slate-500 text-[9.5px] font-mono">
+            ~131K params
+          </text>
+
+          {/* Dense Mesh 3 -> Output FC */}
+          {[60, 75, 91, 106].map((y1, i) =>
+            [64, 83, 102].map((y2, j) => (
+              <line
+                key={`mlp-m3-${i}-${j}`}
+                x1="521"
+                y1={y1}
+                x2="573"
+                y2={y2}
+                stroke="#94a3b8"
+                strokeWidth="0.9"
+                opacity="0.7"
+              />
+            ))
+          )}
+          <text x="547" y="44" textAnchor="middle" className="fill-slate-600 text-[9px] font-medium">
+            Dense W₃
+          </text>
+
+          {/* MLP 5. Output FC + Softmax */}
+          <rect x="574" y="48" width="118" height="70" rx="6" fill="#ecfdf5" stroke="#059669" strokeWidth="1.4" />
+          {[64, 83, 102].map((cy) => (
+            <circle key={`mlp-out-${cy}`} cx="591" cy={cy} r="3.8" fill="#a7f3d0" stroke="#059669" strokeWidth="1.2" />
+          ))}
+          <text x="644" y="74" textAnchor="middle" className="fill-emerald-950 text-[10.5px] font-bold">
+            FC + Softmax
+          </text>
+          <text x="644" y="90" textAnchor="middle" className="fill-emerald-800 text-[9.5px] font-mono">
+            K Classes
+          </text>
+          <text x="644" y="105" textAnchor="middle" fill="#065f46" fontFamily="Georgia, serif" fontStyle="italic" fontSize="9.5">
+            P(y | x)
+          </text>
+          <text x="633" y="136" textAnchor="middle" className="fill-emerald-800 text-[9.5px]">
+            Class Logits
+          </text>
+
+          {/* Arrow -> MLP Outcome Card */}
+          <line x1="694" y1="83" x2="726" y2="83" stroke="#059669" strokeWidth="1.6" markerEnd="url(#arrEmerald)" />
+
+          {/* MLP Summary Card */}
+          <rect x="730" y="43" width="186" height="80" rx="6" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.2" />
+          <text x="742" y="61" className="fill-slate-900 text-[10.5px] font-bold">
+            Output ŷ  (MLP Limitations)
+          </text>
+          <text x="742" y="78" className="fill-slate-600 text-[9.5px]">
+            • Pixel adjacency lost at Flatten
+          </text>
+          <text x="742" y="94" className="fill-slate-600 text-[9.5px]">
+            • Parameter explosion on big images
+          </text>
+          <text x="742" y="110" className="fill-amber-700 text-[9.5px] font-medium">
+            • No translation equivariance
+          </text>
+
+          {/* ================= BOTTOM TRACK: CONVENTIONAL CNN ARCHITECTURE ================= */}
+          <rect x="8" y="166" width="924" height="166" rx="10" fill="#f0f7ff" stroke="#93c5fd" strokeWidth="1.3" />
+          <text x="24" y="185" className="fill-blue-950 text-[12.5px] font-bold">
+            Conventional CNN (Standard Backbone + Head Blocks)
+          </text>
+          <text x="916" y="185" textAnchor="end" className="fill-blue-700 text-[10.5px] font-medium">
+            Spatial Feature Extraction (Conv + ReLU → Pool)  →  Classifier Head (Flatten / FC + Softmax)
+          </text>
+
+          {/* CNN 1. Input RGB Tensor (Stacked 3D Planes) */}
+          <rect x="36" y="206" width="56" height="56" rx="4" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+          <rect x="30" y="212" width="56" height="56" rx="4" fill="#dcfce7" stroke="#059669" strokeWidth="1.2" />
+          <rect x="24" y="218" width="56" height="56" rx="4" fill="#ffffff" stroke="#2563eb" strokeWidth="1.5" />
+          {/* 3x3 Local Receptive Field Patch */}
+          <rect x="33" y="227" width="16" height="16" rx="1.5" fill="#99f6e4" stroke="#0d9488" strokeWidth="1.4" />
+          <text x="52" y="261" textAnchor="middle" className="fill-slate-900 text-[9.5px] font-mono font-semibold">
+            H×W×3
+          </text>
+          <text x="52" y="294" textAnchor="middle" className="fill-blue-900 text-[9.5px] font-medium">
+            RGB Input
+          </text>
+
+          {/* Receptive field projection cues + Arrow Input -> Conv1 */}
+          <line x1="49" y1="227" x2="122" y2="232" stroke="#0d9488" strokeWidth="1" strokeDasharray="3 2" opacity="0.7" />
+          <line x1="49" y1="243" x2="122" y2="236" stroke="#0d9488" strokeWidth="1" strokeDasharray="3 2" opacity="0.7" />
+          <line x1="94" y1="246" x2="121" y2="246" stroke="#0d9488" strokeWidth="1.7" markerEnd="url(#arrTeal)" />
+          <text x="108" y="224" textAnchor="middle" className="fill-teal-800 text-[8.5px] font-semibold">
             K×K
           </text>
 
-          {/* Stage 2: Conv 3x3 */}
-          <rect x="496" y="92" width="60" height="72" rx="5" fill="#ccfbf1" stroke="#0d9488" strokeWidth="1.4" />
-          <text x="526" y="123" textAnchor="middle" className="fill-teal-950 text-[9.5px] font-bold">
-            Conv 3×3
+          {/* CNN 2. Conv1 + ReLU Block (3D Feature Map Stack) */}
+          <rect x="137" y="203" width="84" height="66" rx="5" fill="#99f6e4" stroke="#0d9488" strokeWidth="1.1" />
+          <rect x="131" y="209" width="84" height="66" rx="5" fill="#ccfbf1" stroke="#0d9488" strokeWidth="1.2" />
+          <rect x="125" y="215" width="84" height="66" rx="5" fill="#f0fdfa" stroke="#0d9488" strokeWidth="1.6" />
+          <text x="167" y="237" textAnchor="middle" className="fill-teal-950 text-[10.5px] font-bold">
+            Conv₁ + ReLU
           </text>
-          <text x="526" y="139" textAnchor="middle" className="fill-teal-800 text-[8.5px]">
-            + ReLU
+          <text x="167" y="252" textAnchor="middle" className="fill-teal-800 text-[9px]">
+            3×3 shared kernels
           </text>
-
-          {/* Arrow 2 -> Pool */}
-          <line x1="556" y1="128" x2="578" y2="128" stroke="#2563eb" strokeWidth="1.6" markerEnd="url(#arrB)" />
-
-          {/* Stage 3: Pool */}
-          <rect x="580" y="98" width="52" height="60" rx="5" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.4" />
-          <text x="606" y="123" textAnchor="middle" className="fill-blue-950 text-[9.5px] font-semibold">
-            Pool
+          <text x="167" y="268" textAnchor="middle" className="fill-teal-900 text-[9px] font-mono font-semibold">
+            H×W×C₁
           </text>
-          <text x="606" y="139" textAnchor="middle" className="fill-blue-800 text-[8.5px] font-mono">
-            2×2
+          <text x="167" y="294" textAnchor="middle" className="fill-teal-800 text-[9.5px]">
+            Edges &amp; Textures
           </text>
 
-          {/* Arrow 3 -> Outcome */}
-          <line x1="632" y1="128" x2="654" y2="128" stroke="#2563eb" strokeWidth="1.6" markerEnd="url(#arrB)" />
+          {/* Arrow Conv1 -> Pool1 */}
+          <line x1="223" y1="246" x2="249" y2="246" stroke="#2563eb" strokeWidth="1.7" markerEnd="url(#arrBlue)" />
 
-          {/* Stage 4: Outcome */}
-          <rect x="656" y="98" width="86" height="60" rx="5" fill="#ffffff" stroke="#2563eb" strokeWidth="1.4" />
-          <text x="699" y="123" textAnchor="middle" className="fill-blue-950 text-[9.5px] font-semibold">
-            Shared Kernels
+          {/* CNN 3. MaxPool1 Block (Spatially Downsampled Stack) */}
+          <rect x="263" y="214" width="66" height="50" rx="5" fill="#bfdbfe" stroke="#2563eb" strokeWidth="1.1" />
+          <rect x="258" y="219" width="66" height="50" rx="5" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+          <rect x="253" y="224" width="66" height="50" rx="5" fill="#eff6ff" stroke="#2563eb" strokeWidth="1.6" />
+          <text x="286" y="242" textAnchor="middle" className="fill-blue-950 text-[10px] font-bold">
+            Pool₁
           </text>
-          <text x="699" y="139" textAnchor="middle" className="fill-teal-800 text-[8.5px]">
-            Equivariant
+          <text x="286" y="255" textAnchor="middle" className="fill-blue-800 text-[8.5px] font-mono">
+            2×2, S=2
+          </text>
+          <text x="286" y="268" textAnchor="middle" className="fill-blue-900 text-[8.5px] font-mono font-semibold">
+            H/2×W/2×C₁
+          </text>
+          <text x="288" y="294" textAnchor="middle" className="fill-blue-800 text-[9.5px]">
+            Downsample
           </text>
 
-          <text x="570" y="200" textAnchor="middle" className="fill-blue-800 text-[9.5px]">
-            Sparse weights · Spatial hierarchy
+          {/* Arrow Pool1 -> Conv2 */}
+          <line x1="331" y1="246" x2="357" y2="246" stroke="#0d9488" strokeWidth="1.7" markerEnd="url(#arrTeal)" />
+
+          {/* CNN 4. Conv2 + ReLU Block (Deeper Channel Stack) */}
+          <rect x="377" y="206" width="76" height="54" rx="5" fill="#5eead4" stroke="#0d9488" strokeWidth="1.1" />
+          <rect x="372" y="211" width="76" height="54" rx="5" fill="#99f6e4" stroke="#0d9488" strokeWidth="1.1" />
+          <rect x="367" y="216" width="76" height="54" rx="5" fill="#ccfbf1" stroke="#0d9488" strokeWidth="1.2" />
+          <rect x="362" y="221" width="76" height="54" rx="5" fill="#f0fdfa" stroke="#0d9488" strokeWidth="1.6" />
+          <text x="400" y="239" textAnchor="middle" className="fill-teal-950 text-[10px] font-bold">
+            Conv₂ + ReLU
+          </text>
+          <text x="400" y="253" textAnchor="middle" className="fill-teal-800 text-[8.5px]">
+            Deeper filters
+          </text>
+          <text x="400" y="266" textAnchor="middle" className="fill-teal-900 text-[8.5px] font-mono font-semibold">
+            H/2×W/2×C₂
+          </text>
+          <text x="403" y="294" textAnchor="middle" className="fill-teal-800 text-[9.5px]">
+            Semantic Parts
+          </text>
+
+          {/* Arrow Conv2 -> Pool2 */}
+          <line x1="455" y1="246" x2="480" y2="246" stroke="#2563eb" strokeWidth="1.7" markerEnd="url(#arrBlue)" />
+
+          {/* CNN 5. MaxPool2 Block (Compact High-Depth Volume) */}
+          <rect x="498" y="215" width="58" height="44" rx="5" fill="#93c5fd" stroke="#2563eb" strokeWidth="1.1" />
+          <rect x="494" y="219" width="58" height="44" rx="5" fill="#bfdbfe" stroke="#2563eb" strokeWidth="1.1" />
+          <rect x="490" y="223" width="58" height="44" rx="5" fill="#dbeafe" stroke="#2563eb" strokeWidth="1.2" />
+          <rect x="486" y="227" width="58" height="44" rx="5" fill="#eff6ff" stroke="#2563eb" strokeWidth="1.6" />
+          <text x="515" y="242" textAnchor="middle" className="fill-blue-950 text-[9.5px] font-bold">
+            Pool₂
+          </text>
+          <text x="515" y="254" textAnchor="middle" className="fill-blue-800 text-[8px] font-mono">
+            2×2, S=2
+          </text>
+          <text x="515" y="266" textAnchor="middle" className="fill-blue-900 text-[8px] font-mono font-semibold">
+            H/4×W/4×C₂
+          </text>
+          <text x="518" y="294" textAnchor="middle" className="fill-blue-800 text-[9.5px]">
+            Compact Map
+          </text>
+
+          {/* Arrow Pool2 -> Flatten / GAP */}
+          <line x1="558" y1="246" x2="583" y2="246" stroke="#d97706" strokeWidth="1.7" markerEnd="url(#arrAmber)" />
+
+          {/* CNN 6. Late Flatten / Global Avg Pool */}
+          <rect x="587" y="212" width="66" height="68" rx="6" fill="#fef3c7" stroke="#d97706" strokeWidth="1.4" />
+          <rect x="594" y="220" width="9" height="52" rx="2" fill="#fde68a" stroke="#b45309" strokeWidth="1.1" />
+          <text x="627" y="239" textAnchor="middle" className="fill-amber-950 text-[9.5px] font-bold">
+            Flatten
+          </text>
+          <text x="627" y="252" textAnchor="middle" className="fill-amber-900 text-[8.5px]">
+            or GAP
+          </text>
+          <text x="627" y="266" textAnchor="middle" className="fill-amber-800 text-[8.5px] font-mono">
+            1D Feat
+          </text>
+          <text x="620" y="294" textAnchor="middle" className="fill-amber-700 text-[9.5px]">
+            Vectorize
+          </text>
+
+          {/* Arrow Flatten -> FC + Softmax */}
+          <line x1="655" y1="246" x2="679" y2="246" stroke="#059669" strokeWidth="1.7" markerEnd="url(#arrEmerald)" />
+
+          {/* CNN 7. FC + Softmax Head */}
+          <rect x="683" y="212" width="102" height="68" rx="6" fill="#ecfdf5" stroke="#059669" strokeWidth="1.4" />
+          {[227, 246, 265].map((cy) => (
+            <circle key={`cnn-out-${cy}`} cx="699" cy={cy} r="3.6" fill="#a7f3d0" stroke="#059669" strokeWidth="1.2" />
+          ))}
+          <text x="744" y="238" textAnchor="middle" className="fill-emerald-950 text-[10px] font-bold">
+            FC + Softmax
+          </text>
+          <text x="744" y="253" textAnchor="middle" className="fill-emerald-800 text-[9px] font-mono">
+            K Classes
+          </text>
+          <text x="744" y="268" textAnchor="middle" fill="#065f46" fontFamily="Georgia, serif" fontStyle="italic" fontSize="9.5">
+            P(y | x)
+          </text>
+          <text x="734" y="294" textAnchor="middle" className="fill-emerald-800 text-[9.5px]">
+            Classifier
+          </text>
+
+          {/* Arrow -> CNN Output Summary */}
+          <line x1="787" y1="246" x2="808" y2="246" stroke="#059669" strokeWidth="1.7" markerEnd="url(#arrEmerald)" />
+
+          {/* CNN Advantages Card */}
+          <rect x="812" y="208" width="106" height="76" rx="6" fill="#ffffff" stroke="#0d9488" strokeWidth="1.3" />
+          <text x="822" y="226" className="fill-blue-950 text-[10.5px] font-bold">
+            Output ŷ
+          </text>
+          <text x="822" y="242" className="fill-teal-800 text-[9px] font-medium">
+            • Shared K×K filters
+          </text>
+          <text x="822" y="257" className="fill-blue-800 text-[9px] font-medium">
+            • 2D topology kept
+          </text>
+          <text x="822" y="272" className="fill-emerald-700 text-[9px] font-medium">
+            • Shift equivariant
+          </text>
+
+          {/* Bottom Stage Grouping Brackets */}
+          <line x1="24" y1="312" x2="556" y2="312" stroke="#0d9488" strokeWidth="1.3" />
+          <line x1="24" y1="307" x2="24" y2="312" stroke="#0d9488" strokeWidth="1.3" />
+          <line x1="556" y1="307" x2="556" y2="312" stroke="#0d9488" strokeWidth="1.3" />
+          <text x="290" y="324" textAnchor="middle" className="fill-teal-900 text-[9.5px] font-semibold">
+            Feature Extraction Backbone (Conv + ReLU + Pooling Blocks)
+          </text>
+
+          <line x1="587" y1="312" x2="918" y2="312" stroke="#059669" strokeWidth="1.3" />
+          <line x1="587" y1="307" x2="587" y2="312" stroke="#059669" strokeWidth="1.3" />
+          <line x1="918" y1="307" x2="918" y2="312" stroke="#059669" strokeWidth="1.3" />
+          <text x="752" y="324" textAnchor="middle" className="fill-emerald-900 text-[9.5px] font-semibold">
+            Classification Head (Vectorize → FC + Softmax)
           </text>
         </svg>
       );

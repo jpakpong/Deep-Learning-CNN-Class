@@ -7,10 +7,11 @@ export interface DiagramLegendItem {
 
 export const DIAGRAM_COLOR_LEGENDS: Record<DiagramId, DiagramLegendItem[]> = {
   'cnn-vs-ann': [
-    { label: 'Traditional ANN (MLP)', dotClass: 'bg-slate-500' },
-    { label: 'Flattened 1D Vector', dotClass: 'bg-amber-600' },
-    { label: 'CNN Grid / Pool', dotClass: 'bg-blue-600' },
-    { label: 'Conv 3×3 / Shared Kernels', dotClass: 'bg-teal-600' },
+    { label: 'Input / Dense FC', dotClass: 'bg-slate-500' },
+    { label: 'Flatten (2D → 1D)', dotClass: 'bg-amber-600' },
+    { label: 'Conv + ReLU Block', dotClass: 'bg-teal-600' },
+    { label: 'Pooling (2×2)', dotClass: 'bg-blue-600' },
+    { label: 'FC + Softmax', dotClass: 'bg-emerald-600' },
   ],
   'rgb-tensor': [
     { label: 'Red Channel (R)', dotClass: 'bg-red-600' },
