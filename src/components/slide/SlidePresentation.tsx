@@ -332,50 +332,50 @@ export const SlidePresentation: React.FC<SlidePresentationProps> = ({
             <LessonUnitHeader slide={slide} />
 
             {slide.summaryGrid ? (
-              <div className="flex-1 min-h-0 flex flex-col gap-3 overflow-y-auto lg:overflow-hidden thin-scroll">
+              <div className="flex-1 min-h-0 flex flex-col gap-2.5 overflow-y-auto thin-scroll">
                 {/* Two-Column Brief Summary Paragraphs with Left Accent Rule */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-7 gap-y-2 shrink-0">
-                  <p className="border-l-2 border-indigo-200 pl-3.5 text-[13.5px] lg:text-[15px] leading-[1.42] text-slate-700">
+                  <p className="border-l-2 border-indigo-200 pl-3.5 text-[17px] lg:text-[20px] leading-[1.32] text-slate-700">
                     <RichMathText text={slide.summaryGrid.leftParagraph} />
                   </p>
-                  <p className="border-l-2 border-indigo-200 pl-3.5 text-[13.5px] lg:text-[15px] leading-[1.42] text-slate-700">
+                  <p className="border-l-2 border-indigo-200 pl-3.5 text-[17px] lg:text-[20px] leading-[1.32] text-slate-700">
                     <RichMathText text={slide.summaryGrid.rightParagraph} />
                   </p>
                 </div>
 
                 {/* Six Numbered Equation Cards (1..3 Left Column, 4..6 Right Column) */}
-                <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-3.5">
-                  <div className="flex flex-col gap-2.5 min-h-0">
+                <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-3">
+                  <div className="flex flex-col gap-2 min-h-0">
                     {slide.summaryGrid.cards.slice(0, 3).map((card) => (
                       <div
                         key={card.numberLabel}
-                        className="flex-1 min-h-0 flex flex-col justify-between rounded-xl border border-slate-200 bg-white px-4 py-2"
+                        className="flex-1 min-h-[104px] flex flex-col justify-between rounded-xl border border-slate-200 bg-white px-4 py-2 overflow-hidden"
                       >
-                        <div className="text-[12.5px] lg:text-[13px] font-medium text-slate-600 shrink-0">
+                        <div className="text-[13.5px] lg:text-[15.5px] font-medium text-slate-600 shrink-0 truncate">
                           {card.numberLabel} &middot; {card.title}
                         </div>
-                        <div className="flex-1 flex items-center justify-center min-h-0">
+                        <div className="w-full flex-1 flex items-center justify-center min-h-0 overflow-hidden">
                           <MathBlock
                             latex={card.latex}
-                            className="py-0 text-[13.5px] lg:text-[15px] [&_.katex-display]:my-0.5"
+                            className="w-full !overflow-x-hidden py-0 text-center [&_.katex-display]:my-0.5 [&_.katex]:text-[clamp(11.5px,1.06vw,16px)]"
                           />
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="flex flex-col gap-2.5 min-h-0">
+                  <div className="flex flex-col gap-2 min-h-0">
                     {slide.summaryGrid.cards.slice(3, 6).map((card) => (
                       <div
                         key={card.numberLabel}
-                        className="flex-1 min-h-0 flex flex-col justify-between rounded-xl border border-slate-200 bg-white px-4 py-2"
+                        className="flex-1 min-h-[104px] flex flex-col justify-between rounded-xl border border-slate-200 bg-white px-4 py-2 overflow-hidden"
                       >
-                        <div className="text-[12.5px] lg:text-[13px] font-medium text-slate-600 shrink-0">
+                        <div className="text-[13.5px] lg:text-[15.5px] font-medium text-slate-600 shrink-0 truncate">
                           {card.numberLabel} &middot; {card.title}
                         </div>
-                        <div className="flex-1 flex items-center justify-center min-h-0">
+                        <div className="w-full flex-1 flex items-center justify-center min-h-0 overflow-hidden">
                           <MathBlock
                             latex={card.latex}
-                            className="py-0 text-[13.5px] lg:text-[15px] [&_.katex-display]:my-0.5"
+                            className="w-full !overflow-x-hidden py-0 text-center [&_.katex-display]:my-0.5 [&_.katex]:text-[clamp(11.5px,1.06vw,16px)]"
                           />
                         </div>
                       </div>

@@ -254,45 +254,45 @@ def evaluate(model, val_loader, device):
     diagramCaption: 'Summary of core Convolutional Neural Network formulations.',
     summaryGrid: {
       leftParagraph:
-        'Convolutional Neural Networks extract spatial hierarchies by sliding shared kernels $(W_{k,c}, b_k)$ across $(N, C, H, W)$ image tensors, while stride $S$, padding $P$, $\\mathrm{ReLU}$ sparsity, and pooling govern output dimensions $(H_{\\mathrm{out}}, W_{\\mathrm{out}})$, receptive field growth $R_\\ell$, and Softmax Cross-Entropy training.',
+        'CNNs build spatial hierarchies with shared kernels $(W_{k,c}, b_k)$ on $(N,C,H,W)$ tensors, while stride $S$, padding $P$, and pooling govern output size, receptive field $R_\\ell$, and Softmax loss.',
       rightParagraph:
-        'Batch Normalization and inverted Dropout stabilize feature distributions and regularize deep backbones, while residual skip highways ($\\mathcal{F}(x)+x$) and compound scaling preserve gradient flow—enabling unified heads for $\\mathrm{IoU}$ detection, $\\mathrm{Dice}$ segmentation, and $\\mathrm{Grad\\text{-}CAM}$ saliency.',
+        'BatchNorm and Dropout stabilize deep backbones, while residual skips ($\\mathcal{F}(x)+x$) and compound scaling preserve gradient flow across $\\mathrm{IoU}$ detection, $\\mathrm{Dice}$ segmentation, and $\\mathrm{Grad\\text{-}CAM}$.',
       cards: [
         {
           numberLabel: '1',
           title: '2D Multi-Channel Convolution & Output Geometry',
           latex:
-            '\\begin{gathered} Y_k(i,j) = b_k + \\sum_{c=1}^{C_{\\mathrm{in}}}\\sum_{u=0}^{K_h-1}\\sum_{v=0}^{K_w-1} X_c(iS+u-P,\\, jS+v-P)\\,W_{k,c}(u,v) \\\\[5pt] H_{\\mathrm{out}} = \\left\\lfloor \\frac{H_{\\mathrm{in}} + 2P - K_h}{S} \\right\\rfloor + 1, \\qquad N_{\\mathrm{params}} = (K_h K_w C_{\\mathrm{in}} + 1)\\,C_{\\mathrm{out}} \\end{gathered}',
+            '\\begin{gathered} Y_k = b_k + \\sum_{c=1}^{C_{\\mathrm{in}}} X_c * W_{k,c}, \\qquad\\quad N_{\\mathrm{params}} = (K_h K_w C_{\\mathrm{in}} + 1)\\,C_{\\mathrm{out}} \\\\[8pt] H_{\\mathrm{out}} = \\left\\lfloor \\frac{H_{\\mathrm{in}} + 2P - K_h}{S} \\right\\rfloor + 1, \\qquad\\quad W_{\\mathrm{out}} = \\left\\lfloor \\frac{W_{\\mathrm{in}} + 2P - K_w}{S} \\right\\rfloor + 1 \\end{gathered}',
         },
         {
           numberLabel: '2',
           title: 'Activation, Pooling, Receptive Field & GAP',
           latex:
-            '\\begin{gathered} \\mathrm{ReLU}(z) = \\max(0, z), \\qquad P_{i,j,c} = \\max_{0 \\le m,n < k} A(iS+m,\\, jS+n,\\, c) \\\\[5pt] R_{\\ell} = R_{\\ell-1} + (K_{\\ell}-1)\\prod_{i=1}^{\\ell-1} S_i, \\qquad g_c = \\frac{1}{HW}\\sum_{i=1}^{H}\\sum_{j=1}^{W} F_c(i,j) \\end{gathered}',
+            '\\begin{gathered} \\mathrm{ReLU}(z) = \\max(0, z), \\qquad\\quad g_c = \\frac{1}{HW}\\sum_{i=1}^{H}\\sum_{j=1}^{W} F_c(i,j) \\\\[8pt] P_{i,j,c} = \\max_{0 \\le m,n < k} A(iS+m,\\, jS+n,\\, c), \\qquad R_{\\ell} = R_{\\ell-1} + (K_{\\ell}-1)\\!\\prod_{i=1}^{\\ell-1}\\! S_i \\end{gathered}',
         },
         {
           numberLabel: '3',
           title: 'Softmax Classification, Cross-Entropy & Backprop',
           latex:
-            '\\begin{gathered} \\hat{p}_c = \\frac{e^{z_c}}{\\sum_{j=1}^{C} e^{z_j}}, \\qquad \\mathcal{L}_{\\mathrm{CE}} = -\\sum_{c=1}^{C} y_c \\log \\hat{p}_c \\\\[5pt] \\frac{\\partial \\mathcal{L}}{\\partial W_{k,c}} = X_c * \\frac{\\partial \\mathcal{L}}{\\partial Y_k}, \\qquad \\theta_{t+1} = \\theta_t - \\eta\\,\\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t} + \\epsilon} \\end{gathered}',
+            '\\begin{gathered} \\hat{p}_c = \\frac{e^{z_c}}{\\sum_{j=1}^{C} e^{z_j}}, \\qquad\\quad \\mathcal{L}_{\\mathrm{CE}} = -\\sum_{c=1}^{C} y_c \\log \\hat{p}_c \\\\[8pt] \\frac{\\partial \\mathcal{L}}{\\partial W_{k,c}} = X_c * \\frac{\\partial \\mathcal{L}}{\\partial Y_k}, \\qquad\\quad \\theta_{t+1} = \\theta_t - \\eta\\,\\frac{\\hat{m}_t}{\\sqrt{\\hat{v}_t} + \\epsilon} \\end{gathered}',
         },
         {
           numberLabel: '4',
-          title: 'Batch Normalization & Inverted Dropout Regularization',
+          title: 'Batch Normalization & Dropout Regularization',
           latex:
-            '\\begin{gathered} \\hat{x}_c = \\frac{x_c - \\mu_{\\mathcal{B},c}}{\\sqrt{\\sigma_{\\mathcal{B},c}^2 + \\epsilon}}, \\qquad y_c = \\gamma_c \\hat{x}_c + \\beta_c \\\\[5pt] \\tilde{A} = \\frac{M \\odot A}{1 - p},\\; M_{i,j} \\sim \\mathrm{Bernoulli}(1-p), \\qquad \\mathcal{L}_{\\mathrm{reg}} = \\mathcal{L}_{\\mathrm{CE}} + \\frac{\\lambda}{2}\\|W\\|_2^2 \\end{gathered}',
+            '\\begin{gathered} \\hat{x}_c = \\frac{x_c - \\mu_{\\mathcal{B},c}}{\\sqrt{\\sigma_{\\mathcal{B},c}^2 + \\epsilon}}, \\qquad\\quad y_c = \\gamma_c \\hat{x}_c + \\beta_c \\\\[8pt] \\tilde{A} = \\frac{M \\odot A}{1 - p},\\;\\; M \\sim \\mathrm{Bern}(1-p), \\qquad \\mathcal{L}_{\\mathrm{reg}} = \\mathcal{L}_{\\mathrm{CE}} + \\frac{\\lambda}{2}\\|W\\|_2^2 \\end{gathered}',
         },
         {
           numberLabel: '5',
           title: 'Residual Skip Highway & Compound Scaling',
           latex:
-            '\\begin{gathered} y = \\mathcal{F}(x, \\{W_i\\}) + W_s x, \\qquad \\frac{\\partial \\mathcal{L}}{\\partial x} = \\frac{\\partial \\mathcal{L}}{\\partial y}\\!\\left(1 + \\frac{\\partial \\mathcal{F}}{\\partial x}\\right) \\\\[5pt] d = \\alpha^\\phi,\\quad w = \\beta^\\phi,\\quad r = \\gamma^\\phi \\qquad (\\alpha \\cdot \\beta^2 \\cdot \\gamma^2 \\approx 2) \\end{gathered}',
+            '\\begin{gathered} y = \\mathcal{F}(x, \\{W_i\\}) + W_s x, \\qquad\\quad \\frac{\\partial \\mathcal{L}}{\\partial x} = \\frac{\\partial \\mathcal{L}}{\\partial y}\\!\\left(1 + \\frac{\\partial \\mathcal{F}}{\\partial x}\\right) \\\\[8pt] d = \\alpha^\\phi,\\quad w = \\beta^\\phi,\\quad r = \\gamma^\\phi \\qquad\\quad (\\alpha \\cdot \\beta^2 \\cdot \\gamma^2 \\approx 2) \\end{gathered}',
         },
         {
           numberLabel: '6',
           title: 'Detection IoU, Segmentation Dice & Grad-CAM',
           latex:
-            '\\begin{gathered} \\mathrm{IoU} = \\frac{|B_p \\cap B_{\\mathrm{gt}}|}{|B_p \\cup B_{\\mathrm{gt}}|}, \\qquad \\mathcal{L}_{\\mathrm{Dice}} = 1 - \\frac{2\\sum_i p_i g_i + \\epsilon}{\\sum_i p_i + \\sum_i g_i + \\epsilon} \\\\[5pt] \\alpha_k^c = \\frac{1}{HW}\\sum_{i,j}\\frac{\\partial y^c}{\\partial A_{i,j}^k}, \\qquad L_{\\mathrm{Grad\\text{-}CAM}}^c = \\mathrm{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right) \\end{gathered}',
+            '\\begin{gathered} \\mathrm{IoU} = \\frac{|B_p \\cap B_{\\mathrm{gt}}|}{|B_p \\cup B_{\\mathrm{gt}}|}, \\qquad\\quad \\mathcal{L}_{\\mathrm{Dice}} = 1 - \\frac{2\\sum_i p_i g_i + \\epsilon}{\\sum_i p_i + \\sum_i g_i + \\epsilon} \\\\[8pt] \\alpha_k^c = \\frac{1}{HW}\\sum_{i,j}\\frac{\\partial y^c}{\\partial A_{i,j}^k}, \\qquad\\quad L_{\\mathrm{Grad\\text{-}CAM}}^c = \\mathrm{ReLU}\\!\\left(\\sum_k \\alpha_k^c A^k\\right) \\end{gathered}',
         },
       ],
     },
