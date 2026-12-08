@@ -1,0 +1,6 @@
+{
+  "name": "Convolutional Neural Networks",
+  "description": "Mathematical Foundations, Architectures, and Visual Learning — An interactive 48-slide graduate-level tutorial and visual laboratory on Convolutional Neural Networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
