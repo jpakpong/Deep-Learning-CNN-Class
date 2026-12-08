@@ -23,9 +23,9 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
       <div className="w-full max-w-[1440px] lg:aspect-[16/9] lg:max-h-[calc(100vh-40px)] rounded-xl border border-slate-200 bg-slate-50 shadow-sm flex flex-col overflow-hidden">
         {/* Top White Hero Band: Compact Header + Core Learning Objectives */}
         <header className="w-full bg-white border-b border-slate-200 px-6 py-3.5 lg:px-9 lg:py-4 shrink-0">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
-            {/* Left: Title, Lecturer Credit, Primary Action Button */}
-            <div className="lg:col-span-7 space-y-2.5 lg:space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
+            {/* Left: Title & Lecturer Credit at Top-Left, Primary Action Button at Bottom-Left */}
+            <div className="lg:col-span-7 flex flex-col justify-between items-start gap-4">
               <div className="space-y-1">
                 <h1 className="text-xl sm:text-2xl lg:text-[26px] xl:text-[28px] font-bold tracking-tight text-slate-950 leading-[1.16]">
                   Convolutional Neural Networks
