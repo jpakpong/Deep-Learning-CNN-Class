@@ -33,10 +33,10 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
             {/* Left: Title & Lecturer Credit at Top-Left, Primary Action Button at Bottom-Left */}
             <div className="lg:col-span-7 flex flex-col justify-between items-start gap-3 xl:gap-4">
               <div className="space-y-1">
-                <h1 className="text-xl sm:text-2xl lg:text-[24px] xl:text-[28px] font-bold tracking-tight text-slate-950 leading-[1.16]">
+                <h1 className="text-[24px] sm:text-[28px] lg:text-[32px] font-bold tracking-tight text-slate-950 leading-[1.14]">
                   Convolutional Neural Networks
                 </h1>
-                <p className="text-sm lg:text-[14.5px] xl:text-[15.5px] text-slate-600 font-normal">
+                <p className="text-[16px] lg:text-[16.5px] xl:text-[17.5px] text-slate-600 font-normal">
                   {header.lecturer}
                 </p>
               </div>
@@ -80,8 +80,8 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
         </header>
 
         {/* Bottom Syllabus Section: Compact 4x2 Uniform Chapter Block Cards */}
-        <main className="flex-1 flex flex-col justify-center px-5 py-2.5 lg:px-7 lg:py-3 xl:px-9 xl:py-4 min-h-0 overflow-y-auto lg:overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-3.5 xl:gap-4">
+        <main className="flex-1 flex flex-col justify-between px-5 pt-3 pb-2.5 lg:px-7 lg:pt-3.5 lg:pb-3 xl:px-9 xl:pt-4 xl:pb-3.5 min-h-0 overflow-y-auto lg:overflow-hidden">
+          <div className="my-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-3.5 xl:gap-4">
             {chapters.map((chapter) => {
               const topics = getChapterSlides(chapter.id);
               const firstTopicId = topics[0]?.id ?? 1;
@@ -113,30 +113,27 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
               );
             })}
           </div>
+
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3 shrink-0 print:hidden">
+            {showEmbedPrintHint ? (
+              <p className="text-[11.5px] xl:text-[12.5px] leading-snug text-amber-800 font-medium">
+                If your embedded preview pane blocks the browser print dialog, open the app URL in its own browser tab to save the 16:9 vector PDF.
+              </p>
+            ) : (
+              <span aria-hidden="true" />
+            )}
+
+            <button
+              type="button"
+              onClick={onExportPdf}
+              disabled={isExportingPdf}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <FileDown className="h-3.5 w-3.5 text-blue-600" />
+              <span>{isExportingPdf ? 'Preparing 49 Slides…' : 'Export PDF'}</span>
+            </button>
+          </div>
         </main>
-
-        {/* Bottom Export Bar */}
-        <footer className="w-full border-t border-slate-200 bg-white px-5 py-2 lg:px-7 lg:py-2 xl:px-9 xl:py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 print:hidden">
-          <p
-            className={`text-[11.5px] xl:text-[12.5px] leading-snug ${
-              showEmbedPrintHint ? 'text-amber-800 font-medium' : 'text-slate-500'
-            }`}
-          >
-            {showEmbedPrintHint
-              ? 'If your embedded preview pane blocks the browser print dialog, open the app URL in its own browser tab to save the 16:9 vector PDF.'
-              : '49-slide 16:9 vector print layout (16in × 9in) · Full-vector KaTeX equations & SVG diagrams'}
-          </p>
-
-          <button
-            type="button"
-            onClick={onExportPdf}
-            disabled={isExportingPdf}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <FileDown className="h-3.5 w-3.5 text-blue-600" />
-            <span>{isExportingPdf ? 'Preparing 49 Slides…' : 'Export PDF'}</span>
-          </button>
-        </footer>
       </div>
     </div>
   );
