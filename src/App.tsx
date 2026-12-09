@@ -3,6 +3,7 @@ import { MotionConfig } from 'motion/react';
 import { TOTAL_SLIDES } from './data/curriculum';
 import { CourseDashboard } from './components/dashboard/CourseDashboard';
 import { SlidePresentation, AspectFormat } from './components/slide/SlidePresentation';
+import { PrintDeck49 } from './components/print/PrintDeck49';
 
 const STORAGE_KEYS = {
   lastSlide: 'cnn_academy_last_slide_v1',
@@ -93,6 +94,9 @@ export default function App() {
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>(() =>
     readQuizAnswers()
   );
+  const [isPrintMounted, setIsPrintMounted] = useState<boolean>(false);
+  const [isExportingPdf, setIsExportingPdf] = useState<boolean>(false);
+  const [showEmbedPrintHint, setShowEmbedPrintHint] = useState<boolean>(false);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -175,25 +179,101 @@ export default function App() {
     setQuizAnswers((prev) => ({ ...prev, [slideId]: optionIdx }));
   }, []);
 
+  const handleExportPdf = useCallback(() => {
+    setIsPrintMounted(true);
+    setIsExportingPdf(true);
+    try {
+      if (window.self !== window.top) {
+        setShowEmbedPrintHint(true);
+      }
+    } catch {
+      setShowEmbedPrintHint(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isPrintMounted) return;
+    const onAfterPrint = () => {
+      setIsExportingPdf(false);
+      setIsPrintMounted(false);
+    };
+    window.addEventListener('afterprint', onAfterPrint);
+    return () => window.removeEventListener('afterprint', onAfterPrint);
+  }, [isPrintMounted]);
+
+  useEffect(() => {
+    if (!isExportingPdf) return;
+    let cancelled = false;
+    let fallbackTimer: number | undefined;
+
+    const runPrint = async () => {
+      try {
+        if (document.fonts?.ready) {
+          await document.fonts.ready;
+        }
+      } catch {
+        // Ignore font readiness errors
+      }
+      if (cancelled) return;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            if (cancelled) return;
+            try {
+              window.print();
+            } catch {
+              setShowEmbedPrintHint(true);
+            }
+            // Release button state if browser blocks dialog inside an embedded iframe
+            fallbackTimer = window.setTimeout(() => {
+              if (!cancelled) {
+                setIsExportingPdf(false);
+              }
+            }, 600);
+          }, 150);
+        });
+      });
+    };
+
+    void runPrint();
+
+    return () => {
+      cancelled = true;
+      if (fallbackTimer !== undefined) {
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+  }, [isExportingPdf]);
+
   return (
     <MotionConfig reducedMotion="user">
-      {viewMode === 'dashboard' ? (
-        <CourseDashboard
-          lastSlideId={currentSlideId}
-          hasStarted={hasStarted}
-          onStartCurriculum={handleStartCurriculum}
-        />
-      ) : (
-        <SlidePresentation
-          currentSlideId={currentSlideId}
-          visitedSlides={visitedSlides}
-          aspectFormat={aspectFormat}
-          quizAnswers={quizAnswers}
-          onSelectSlide={navigateToSlide}
-          onOpenDashboard={handleOpenDashboard}
-          onChangeAspectFormat={setAspectFormat}
-          onAnswerQuiz={handleAnswerQuiz}
-        />
+      <div className="print:hidden">
+        {viewMode === 'dashboard' ? (
+          <CourseDashboard
+            lastSlideId={currentSlideId}
+            hasStarted={hasStarted}
+            isExportingPdf={isExportingPdf}
+            showEmbedPrintHint={showEmbedPrintHint}
+            onStartCurriculum={handleStartCurriculum}
+            onExportPdf={handleExportPdf}
+          />
+        ) : (
+          <SlidePresentation
+            currentSlideId={currentSlideId}
+            visitedSlides={visitedSlides}
+            aspectFormat={aspectFormat}
+            quizAnswers={quizAnswers}
+            onSelectSlide={navigateToSlide}
+            onOpenDashboard={handleOpenDashboard}
+            onChangeAspectFormat={setAspectFormat}
+            onAnswerQuiz={handleAnswerQuiz}
+          />
+        )}
+      </div>
+      {isPrintMounted && (
+        <div className="hidden print:block">
+          <PrintDeck49 />
+        </div>
       )}
     </MotionConfig>
   );

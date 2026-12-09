@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, FileDown } from 'lucide-react';
 import {
   COURSE_SYLLABUS,
   getChapterSlides,
@@ -9,11 +9,17 @@ import { RichMathText } from '../math/MathFormula';
 interface CourseDashboardProps {
   lastSlideId: number;
   hasStarted: boolean;
+  isExportingPdf?: boolean;
+  showEmbedPrintHint?: boolean;
   onStartCurriculum: (slideId?: number) => void;
+  onExportPdf: () => void;
 }
 
 export const CourseDashboard: React.FC<CourseDashboardProps> = ({
+  isExportingPdf = false,
+  showEmbedPrintHint = false,
   onStartCurriculum,
+  onExportPdf,
 }) => {
   const { header, chapters } = COURSE_SYLLABUS;
 
@@ -74,8 +80,8 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
         </header>
 
         {/* Bottom Syllabus Section: Compact 4x2 Uniform Chapter Block Cards */}
-        <main className="flex-1 flex flex-col justify-center px-5 py-3 lg:px-7 lg:py-4 xl:px-9 xl:py-5 min-h-0 overflow-y-auto lg:overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-3.5 xl:gap-5">
+        <main className="flex-1 flex flex-col justify-center px-5 py-2.5 lg:px-7 lg:py-3 xl:px-9 xl:py-4 min-h-0 overflow-y-auto lg:overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-3.5 xl:gap-4">
             {chapters.map((chapter) => {
               const topics = getChapterSlides(chapter.id);
               const firstTopicId = topics[0]?.id ?? 1;
@@ -85,7 +91,7 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
                   key={chapter.id}
                   type="button"
                   onClick={() => onStartCurriculum(firstTopicId)}
-                  className="group text-left rounded-xl border border-slate-200 bg-white px-3.5 pt-3 pb-2.5 lg:px-4 lg:pt-3.5 lg:pb-2.5 xl:px-5 xl:pt-4 xl:pb-3 flex flex-col justify-start h-full hover:border-blue-300 hover:shadow-xs transition-all cursor-pointer"
+                  className="group text-left rounded-xl border border-slate-200 bg-white px-3.5 pt-2.5 pb-2 lg:px-4 lg:pt-3 lg:pb-2.5 xl:px-5 xl:pt-3.5 xl:pb-3 flex flex-col justify-start h-full hover:border-blue-300 hover:shadow-xs transition-all cursor-pointer"
                 >
                   <div className="min-h-0">
                     <div className="font-mono text-[10.5px] xl:text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
@@ -94,7 +100,7 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
                     <h3 className="mt-1 text-[14px] xl:text-[16.5px] font-bold text-slate-950 leading-snug group-hover:text-blue-700 transition-colors">
                       {chapter.title}
                     </h3>
-                    <p className="mt-1 xl:mt-1.5 text-[12px] xl:text-[14px] text-slate-600 leading-snug xl:leading-relaxed">
+                    <p className="mt-1 xl:mt-1.5 text-[12px] xl:text-[13.5px] text-slate-600 leading-snug xl:leading-relaxed">
                       <RichMathText text={chapter.description} />
                     </p>
                   </div>
@@ -108,6 +114,29 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
             })}
           </div>
         </main>
+
+        {/* Bottom Export Bar */}
+        <footer className="w-full border-t border-slate-200 bg-white px-5 py-2 lg:px-7 lg:py-2 xl:px-9 xl:py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 print:hidden">
+          <p
+            className={`text-[11.5px] xl:text-[12.5px] leading-snug ${
+              showEmbedPrintHint ? 'text-amber-800 font-medium' : 'text-slate-500'
+            }`}
+          >
+            {showEmbedPrintHint
+              ? 'If your embedded preview pane blocks the browser print dialog, open the app URL in its own browser tab to save the 16:9 vector PDF.'
+              : '49-slide 16:9 vector print layout (16in × 9in) · Full-vector KaTeX equations & SVG diagrams'}
+          </p>
+
+          <button
+            type="button"
+            onClick={onExportPdf}
+            disabled={isExportingPdf}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs sm:text-[13px] font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <FileDown className="h-3.5 w-3.5 text-blue-600" />
+            <span>{isExportingPdf ? 'Preparing 49 Slides…' : 'Export PDF'}</span>
+          </button>
+        </footer>
       </div>
     </div>
   );
